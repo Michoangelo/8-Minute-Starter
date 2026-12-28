@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>8-Minute Starter</title>
+<style>
+:root{--bg:#000;--card:#dcdcdc;--text:#0a0a0a;--mut:#3a3a3a;--acc:#c24e14;--onacc:#fff;--line:transparent;--ol:transparent;--sp:#7a7a7a}
+:root[data-t=light]{--bg:#ececea;--card:#fff;--line:#0a0a0a;--ol:#0a0a0a;--sp:#bdbdbd}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.25 "Helvetica Neue",-apple-system,system-ui,sans-serif;min-height:100vh;
+padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.22;z-index:-1;background:var(--acc);animation:drift 22s ease-in-out infinite alternate}
+.b1{width:300px;height:300px;top:-90px;left:-90px}.b2{width:240px;height:240px;bottom:-60px;right:-70px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(60px,90px) scale(1.15)}}
+main{max-width:520px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px}.top .ttl{margin:0 4px}
+.ham{width:48px;min-height:48px;padding:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:var(--card);border-color:var(--line)}
+:root[data-t=light] .ham{border-color:var(--ol)}
+.ham span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--text);transition:transform .3s,opacity .3s}
+.ham.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}.ham.open span:nth-child(2){opacity:0}.ham.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.hday{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+.hitem{padding:10px 0;border-top:1px solid rgba(0,0,0,.2)}.hitem:first-of-type{border-top:0}
+.hitem b{font-weight:500}.hmeta{font-size:14px;color:var(--mut)}
+.hrow{display:flex;align-items:center;gap:8px}.hmain{flex:1;min-width:0}
+.chev{width:44px;min-height:44px;padding:0;border:0;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.hitem{position:relative;overflow:hidden}
+.hpanel{position:absolute;inset:0;background:var(--card);display:flex;flex-direction:column;justify-content:center;gap:8px;padding:6px 0 6px 10px;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.9,.3,1);border-left:2px solid var(--text)}
+.hitem.open .hpanel{transform:none}.hitem{transition:min-height .3s}.hitem.conf{min-height:150px}
+.hpanel:not(:has(.warn)){flex-direction:row;align-items:center;justify-content:flex-end}
+.hpanel .bk{width:44px;min-height:44px;padding:0;font-size:26px;line-height:1;border-radius:12px}
+.hpanel .del{min-height:44px;padding:0 20px;font-size:16px;border-radius:12px;background:var(--acc);color:#fff;border-color:var(--acc)}
+
+.warn{font-size:14px}.two{display:flex;gap:8px}.two button{flex:1;min-height:44px;font-size:15px}.two .yes{background:var(--text);color:var(--card)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1.5px solid var(--text);margin-left:6px;vertical-align:middle}
+.tag.ok{background:var(--acc);border-color:var(--acc);color:#fff}
+.ttl{font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin:6px 4px 12px;color:#eee}
+:root[data-t=light] .ttl{color:#0a0a0a}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px;margin:12px 0;transition:.5s cubic-bezier(.2,.8,.2,1)}
+.js .card{opacity:0;transform:translateY(18px)}
+.js .card.in{opacity:1;transform:none}
+label,.lab{display:block;font-size:18px;margin-bottom:8px}
+.num{font-size:64px;font-weight:500;letter-spacing:-3px;line-height:1}
+input[type=text]{width:100%;font-size:16px;padding:14px 16px;border-radius:14px;border:2px solid var(--text);background:transparent;color:var(--text);font-family:inherit}
+input:focus{outline:none;border-color:var(--acc)}
+button{position:relative;overflow:hidden;font:500 17px inherit;font-family:inherit;min-height:54px;padding:0 20px;border-radius:14px;border:2px solid var(--text);background:transparent;color:var(--text);cursor:pointer;transition:transform .35s cubic-bezier(.34,1.8,.5,1)}
+button:active{transform:scale(.95);transition-duration:.08s}
+.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc);width:100%;min-height:70px;font-size:22px;font-weight:600}
+:root[data-t=light] .pri{border-color:var(--ol)}
+.pri::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 3.5s infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:46px;border-radius:999px;font-size:16px}
+.chips button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tip{background:var(--acc);color:#fff;border-radius:14px;padding:14px;margin:14px 0}
+.hide{display:none!important}
+.split{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bars{display:flex;gap:5px;height:84px;flex:1;max-width:190px}.bars i{flex:1;background:var(--acc);border-radius:3px;transition:background .6s}.bars i.sp{background:var(--sp)}
+.row{display:grid;gap:10px;margin-top:12px}
+.seg{display:flex;position:relative;border:2px solid var(--text);border-radius:14px;padding:3px}
+.seg i{position:absolute;top:3px;bottom:3px;width:calc(33.33% - 2px);left:3px;background:var(--acc);border-radius:10px;transition:transform .35s cubic-bezier(.34,1.4,.5,1)}
+.seg button{flex:1;border:0;min-height:44px;z-index:1;font-size:15px;border-radius:10px}
+.seg button.on{color:#fff}
+.small{font-size:14px;color:var(--mut)}
+.link{min-height:44px;border:0;font-size:15px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.js .card{opacity:1;transform:none}}
+.stats{display:flex;gap:22px;flex-wrap:wrap;align-items:baseline}.stats span{font-size:44px;font-weight:300;letter-spacing:-2px}.stats b{font-size:14px;font-weight:600;margin-left:5px}
+</style></head><body>
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.remove('js')},2500)</script>
+<div class="blob b1"></div><div class="blob b2"></div>
+<main>
+<div class="top"><div class="ttl">8-Minute Starter</div><button class="ham" id="ham" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+<section class="card hide" id="settings">
+ <label>Theme</label>
+ <div class="seg" id="seg"><i></i><button data-v="auto">Auto</button><button data-v="dark">Dark</button><button data-v="light">Light</button></div>
+ <div class="row">
+  <button id="notif">Ask to ping me when time's up</button>
+  <button id="exp">Export backup</button>
+  <button id="imp">Import backup</button>
+  <input type="file" id="file" accept="application/json" class="hide">
+ </div>
+ <p class="small" id="msg">Tip: export a backup before every update. Safari can clear site data.</p>
+</section>
+<section class="card"><div class="split"><div><div class="lab" style="margin:0">Macau</div><div class="num" id="wt">--:--</div></div><div style="font-size:22px;line-height:1.2" id="wd"></div></div></section>
+
+<section id="s1" class="card">
+ <label for="task">What are you avoiding?</label>
+ <input type="text" id="task" placeholder="e.g. reply to that email" autocomplete="off">
+ <div class="row"><button class="pri" id="to2" style="min-height:60px;font-size:19px">Shrink it →</button></div>
+</section>
+
+<section id="s2" class="card hide">
+ <div class="small" id="tshow"></div>
+ <label for="step" style="margin-top:8px">Smallest first step, 2 minutes?</label>
+ <input type="text" id="step" placeholder="e.g. open the document">
+ <p class="small" style="margin:16px 0 8px">What's in the way? (optional)</p>
+ <div class="chips" id="chips"></div>
+ <div class="tip hide" id="tip"></div>
+ <p class="small" style="margin:16px 0 8px">How long? (8 is the default)</p>
+ <div class="chips" id="durs"></div>
+ <input type="text" id="cust" class="hide" inputmode="numeric" placeholder="Minutes (1-180)" style="margin-top:10px">
+ <div class="row"><button class="pri" id="go">Start 8 minutes</button></div>
+ <button class="link" id="back">← change task</button>
+</section>
+
+<section id="s3" class="card hide">
+ <div class="lab" id="run-task"></div>
+ <div class="split"><div class="num" id="clock" style="font-size:72px">8:00</div><div class="bars" id="bars"></div></div>
+ <p class="small" id="run-step"></p>
+ <div class="row"><button id="stopnow">Stop here (counts as a win)</button></div>
+</section>
+
+<section id="s4" class="card hide">
+ <h2 style="margin:0 0 6px;font-weight:500" id="endh"></h2>
+ <p class="small" id="endp"></p>
+ <div class="row">
+  <button class="pri" id="done" style="min-height:60px;font-size:19px">Done ✓</button>
+  <button id="brk" class="hide">Take a 5-min break</button>
+  <button id="more">Keep going 8 more</button>
+  <button id="stop">Stop here</button>
+ </div>
+</section>
+
+<section class="card" id="statcard">
+ <div class="stats"><div><span id="st1">0</span><b>Starts</b></div><div><span id="st2">0</span><b>Min</b></div><div><span id="st3">0/7</span><b>Days</b></div></div>
+ <div class="small" style="margin-top:6px">Today, and days started in the last 7. Skipping a day is fine.</div>
+</section>
+<section class="card" id="histcard">
+ <label>History</label>
+ <div id="hist"></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),LS='8ms_v1',DUR=8*60000;
+let D;try{D=JSON.parse(localStorage.getItem(LS))}catch(e){}
+D=D||{sessions:[],active:null,theme:'auto',notif:false};
+if(D.active&&!D.active.dur)D.active.dur=DUR;
+const save=()=>localStorage.setItem(LS,JSON.stringify(D));
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Macau'}).format(new Date());
+const BL={start:["Don't know where to start","Pick the dumbest, most obvious first move: open the file, find the tab, or write one ugly sentence."],
+big:["Too big","Cut it in half, then half again. What's the first 2-minute slice? Only that."],
+bore:["Boring","Make it a game: how much can you do before the clock ends? Put on music."],
+scared:["Scared of doing it badly","Your timer's rough draft is allowed to be bad. You're only starting, not finishing."],
+tired:["Tired","Do the lowest-energy version: just look at it, or write down what the next step would be. That counts."]};
+const sh=id=>$(id).classList.remove('hide'),hd=id=>$(id).classList.add('hide');
+function show(n){['#s1','#s2','#s3','#s4'].forEach(hd);sh('#s'+n);reveal()}
+function reveal(){document.querySelectorAll('.card').forEach(c=>requestAnimationFrame(()=>c.classList.add('in')))}
+function clk(){const n=new Date(),o={timeZone:'Asia/Macau'};
+$('#wt').textContent=new Intl.DateTimeFormat('en-GB',{...o,hour:'2-digit',minute:'2-digit',hour12:false}).format(n);
+$('#wd').innerHTML=new Intl.DateTimeFormat('en-GB',{...o,weekday:'long'}).format(n)+'<br>'+new Intl.DateTimeFormat('en-GB',{...o,day:'numeric',month:'long'}).format(n)}
+$('#bars').innerHTML='<i></i>'.repeat(16);
+function theme(){const v=D.theme;const l=v==='light'||(v==='auto'&&matchMedia('(prefers-color-scheme:light)').matches);
+document.documentElement.dataset.t=l?'light':'dark';document.querySelector('meta[name=theme-color]').content=l?'#ececea':'#000000';
+const i=['auto','dark','light'].indexOf(v);$('#seg i').style.transform=`translateX(${i*100}%)`;
+document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{D.theme=b.dataset.v;save();theme()});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)/4,d=document.createElement('span');
+d.className='rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),650)});
+let task='',step='',blk=null,selMin=8,pomo=false;
+const ch=$('#chips');Object.keys(BL).forEach(k=>{const b=document.createElement('button');b.textContent=BL[k][0];b.onclick=()=>{blk=k;
+ch.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#tip').textContent=BL[k][1];sh('#tip')};ch.appendChild(b)});
+const PRE=[['8 min',8,0],['15 min',15,0],['Pomodoro 25',25,1],['Custom',0,0]];
+function goTxt(){$('#go').textContent='Start '+selMin+' minute'+(selMin==1?'':'s')}
+function cm(){const v=parseInt($('#cust').value,10);selMin=v>=1&&v<=180?v:8;goTxt()}
+PRE.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p[0];if(i===0)b.classList.add('on');
+b.onclick=()=>{$('#durs').querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');pomo=!!p[2];
+if(p[1]){selMin=p[1];$('#cust').classList.add('hide');goTxt()}else{$('#cust').classList.remove('hide');$('#cust').focus();cm()}};$('#durs').appendChild(b)});
+$('#cust').oninput=cm;
+$('#to2').onclick=()=>{task=$('#task').value.trim();if(!task){$('#task').focus();return}$('#tshow').textContent='Task: '+task;show(2);$('#step').focus()};
+$('#back').onclick=()=>show(1);
+let tick=null;
+function startTimer(extra){const now=Date.now();
+if(!extra||!D.active)D.active={task,step,blk,start:now,first:now,end:now+selMin*60000,dur:selMin*60000,pomo,mins:0,date:today()};
+else{D.active.mins+=Math.round((D.active.end-D.active.start)/60000);D.active.start=now;D.active.end=now+D.active.dur}
+save();runUI()}
+$('#go').onclick=()=>{step=$('#step').value.trim();startTimer(false)};
+function runUI(){const a=D.active;if(!a){show(1);return}
+$('#run-task').textContent=a.task;$('#run-step').textContent=a.step?'First step: '+a.step:'';show(3);loop()}
+function loop(){clearInterval(tick);const f=()=>{const a=D.active;if(!a)return;const left=a.end-Date.now();
+if(left<=0){clearInterval(tick);finish();return}
+const sp=Math.floor((a.dur-left)/a.dur*16);document.querySelectorAll('#bars i').forEach((b,i)=>b.classList.toggle('sp',i<sp));
+const s=Math.ceil(left/1000);$('#clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};f();tick=setInterval(f,250)}
+document.addEventListener('visibilitychange',()=>{if(D.active&&!document.hidden)loop()});
+function elapsedMins(){const a=D.active;return a.mins+Math.max(1,Math.round((Math.min(a.stopAt||Date.now(),a.end)-a.start)/60000))}
+function endUI(){const a=D.active;$('#more').textContent='Keep going '+Math.round(a.dur/60000)+' more';$('#brk').classList.toggle('hide',!a.pomo)}
+function finish(){beep();if(D.active.brk){D.active=null;save();show(1);return}endUI();
+$('#endh').textContent="Time's up. You started, that's the win.";$('#endp').textContent=`${elapsedMins()} min on "${D.active.task}". What now?`;show(4)}
+$('#stopnow').onclick=()=>{clearInterval(tick);if(D.active.brk){D.active=null;save();show(1);return}D.active.stopAt=Date.now();D.active.early=true;save();endUI();
+$('#endh').textContent='Stopping is fine.';$('#endp').textContent=`${elapsedMins()} min on "${D.active.task}". It counts.`;show(4)};
+function log(){const a=D.active,t1=a.early?a.stopAt:a.end;D.sessions.push({task:a.task,step:a.step,blocker:a.blk,mins:elapsedMins(),date:a.date,ts:t1,t0:a.first||a.start,t1,status:a.early?'stopped':'completed'});D.active=null;save();renderHist()}
+$('#more').onclick=()=>{delete D.active.early;delete D.active.stopAt;startTimer(true)};
+$('#brk').onclick=()=>{log();$('#task').value='';const n=Date.now();D.active={task:'Break: just rest',step:'',brk:true,start:n,end:n+300000,dur:300000,mins:0,date:today()};save();runUI()};
+$('#done').onclick=()=>{log();$('#task').value='';show(1)};
+$('#stop').onclick=()=>{log();$('#task').value='';show(1)};
+const tf=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Macau',hour:'numeric',minute:'2-digit',hour12:true});
+const dk=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Macau'}).format(t);
+const dfm=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Macau',weekday:'short',day:'numeric',month:'short'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P1='<button class="bk" aria-label="Close">‹</button><button class="del">Delete</button>';
+function renderStats(){const t=dk(Date.now()),S=D.sessions,ts=S.filter(s=>s.date===t),wk=new Set();
+for(let i=0;i<7;i++)wk.add(dk(Date.now()-i*864e5));const dd=new Set(S.filter(s=>wk.has(s.date)).map(s=>s.date));
+$('#st1').textContent=ts.length;$('#st2').textContent=ts.reduce((a,s)=>a+s.mins,0);$('#st3').textContent=dd.size+'/7'}
+function renderHist(){renderStats();const el=$('#hist'),base=Math.max(0,D.sessions.length-60),L=D.sessions.slice(base).map((s,n)=>Object.assign({},s,{_i:base+n})).reverse();
+if(!L.length){el.innerHTML='<p class="small">Nothing yet. Your first session will show up here.</p>';return}
+const td=dk(Date.now()),yd=dk(Date.now()-864e5);let out='',last='';
+L.forEach(s=>{const t1=s.t1||s.ts,t0=s.t0||(t1-s.mins*60000),k=dk(t1);
+if(k!==last){last=k;out+='<div class="hday">'+(k===td?'Today':k===yd?'Yesterday':dfm.format(t1))+'</div>'}
+const ok=s.status!=='stopped';
+out+='<div class="hitem"><div class="hrow"><div class="hmain"><b>'+esc(s.task)+'</b><span class="tag '+(ok?'ok':'')+'">'+(ok?'Completed':'Stopped early')+'</span><div class="hmeta">'+tf.format(t0)+' – '+tf.format(t1)+' · '+s.mins+' min</div></div><button class="chev" aria-label="Options"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><path d="M8 3l9 9-9 9"/></svg></button></div><div class="hpanel" data-i="'+s._i+'">'+P1+'</div></div>'});
+el.innerHTML=out}
+$('#hist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=b.closest('.hitem'),pn=it.querySelector('.hpanel'),i=+pn.dataset.i;
+if(b.classList.contains('chev')){document.querySelectorAll('.hitem.open').forEach(x=>{if(x!==it){x.classList.remove('open','conf');x.querySelector('.hpanel').innerHTML=P1}});it.classList.add('open')}
+else if(b.classList.contains('bk')||b.classList.contains('cx')){it.classList.remove('open','conf');setTimeout(()=>{pn.innerHTML=P1},350)}
+else if(b.classList.contains('del')){it.classList.add('conf');pn.innerHTML='<div class="warn">Delete this entry? This can\'t be undone (unless you have a backup).</div><div class="two"><button class="cx">Keep it</button><button class="yes">Yes, delete</button></div>'}
+else if(b.classList.contains('yes')){D.sessions.splice(i,1);save();renderHist()}});
+$('#ham').onclick=()=>{const o=$('#settings').classList.toggle('hide')===false;$('#ham').classList.toggle('open',o);$('#ham').setAttribute('aria-expanded',o)};
+renderHist();
+let ac;function beep(){try{if(D.notif&&'Notification' in window&&Notification.permission==='granted')new Notification("Time's up",{body:D.active.task});
+if(ac){const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);g.gain.value=.15;o.frequency.value=880;o.start();o.stop(ac.currentTime+.4)}}catch(e){}}
+$('#notif').onclick=async()=>{try{const A=window.AudioContext||window.webkitAudioContext;ac=new A();ac.resume()}catch(e){}
+let m='Sound is on (it may stay silent if your iPhone is on mute). ';
+if(!('Notification' in window))m+="Notifications aren't available in Safari tabs on iPhone. Add to Home Screen to try them. Otherwise the app shows 'time's up' when you open it.";
+else{const p=await Notification.requestPermission();D.notif=p==='granted';save();m+=p==='granted'?'Notifications allowed, but iOS may not fire them with the screen locked.':'Notifications blocked. No problem: the timer is still accurate and shows the result when you return.'}
+$('#msg').textContent=m};
+$('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='8-minute-starter-'+today()+'.json';a.click()};
+$('#imp').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);if(!Array.isArray(j.sessions))throw 0;D=Object.assign({sessions:[],active:null,theme:'auto',notif:false},j);renderHist();if(D.active&&!D.active.dur)D.active.dur=DUR;save();theme();$('#msg').textContent='Backup imported.';D.active?runUI():show(1)}catch(x){$('#msg').textContent="That file doesn't look like a backup."}})};
+clk();setInterval(clk,15000);theme();renderHist();
+if(D.active){if(D.active.end<=Date.now())finish();else runUI()}else show(1);
+reveal();
+</script></body></html>
